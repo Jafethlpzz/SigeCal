@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at top right, #f1f5f9 0%, #cbd5e1 100%);
+}
+
+/* Efecto de panel frosted glass */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Gradientes corporativos */
+.gradient-brand {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+}
+
+.gradient-accent {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+}
+
+/* Ocultar scrollbar si es necesario */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Impresión: solo mostrar el boletín del estudiante */
+@media print {
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    header,
+    #login-section,
+    #docente-section,
+    #toast,
+    button,
+    .no-print {
+        display: none !important;
+    }
+
+    main {
+        padding: 0 !important;
+    }
+
+    #estudiante-section {
+        display: block !important;
+        max-width: 100% !important;
+        width: auto !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    #estudiante-section * {
+        background: transparent !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    #estudiante-section table,
+    #estudiante-section th,
+    #estudiante-section td {
+        border-color: #000 !important;
+    }
+
+    .gradient-brand,
+    .bg-slate-50,
+    .bg-white,
+    .rounded-2xl,
+    .rounded-3xl,
+    .shadow-sm,
+    .shadow-xl,
+    .shadow-2xl,
+    .backdrop-blur-md {
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    svg {
+        display: none !important;
+    }
+}

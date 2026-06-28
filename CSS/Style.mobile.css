@@ -1,0 +1,243 @@
+/* Estilos exclusivos para dispositivos móviles */
+@media screen and (max-width: 640px) {
+    :root {
+        color-scheme: light;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+        -webkit-text-size-adjust: 100%;
+        min-height: 100%;
+    }
+
+    body {
+        margin: 0 auto;
+        padding: 0.45rem 0.45rem 1rem;
+        background: linear-gradient(180deg, #eff6ff 0%, #e2e8f0 100%);
+        font-size: 16px;
+        max-width: 480px;
+    }
+
+    header,
+    main,
+    section,
+    .bg-white,
+    .glass-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0.85rem !important;
+    }
+
+    header {
+        position: static !important;
+        flex-wrap: nowrap !important;
+        gap: 0.5rem !important;
+        padding: 0.6rem 0.7rem !important;
+        min-height: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    header > div:first-child {
+        width: auto !important;
+        flex: 1 1 auto;
+    }
+
+    header h1 {
+        font-size: 1rem !important;
+        line-height: 1.1 !important;
+    }
+
+    header p {
+        font-size: 0.72rem !important;
+        line-height: 1.1 !important;
+    }
+
+    #session-info {
+        width: auto !important;
+        justify-content: flex-end;
+        text-align: left;
+        flex-wrap: nowrap !important;
+        gap: 0.35rem !important;
+    }
+
+    #session-info p {
+        font-size: 0.72rem !important;
+    }
+
+    main {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        overflow-x: hidden;
+    }
+
+    .container,
+    .max-w-md,
+    .max-w-4xl,
+    .max-w-7xl {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box;
+    }
+
+    /* Fuerza que todo se apile en una sola columna en móvil */
+    .grid {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: none !important;
+        gap: 0.9rem !important;
+    }
+
+    .grid > div,
+    .grid > section,
+    .grid > article {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Espaciado más cómodo en móvil */
+    .space-y-6 > * + *,
+    .space-y-4 > * + * {
+        margin-top: 0.9rem !important;
+    }
+
+    .gap-4,
+    .gap-6,
+    .gap-8 {
+        gap: 0.9rem !important;
+    }
+
+    .bg-white,
+    .glass-panel {
+        border-radius: 1.1rem !important;
+    }
+
+    .p-8,
+    .p-6,
+    .px-4,
+    .py-4,
+    .p-5,
+    .p-3 {
+        padding: 0.85rem !important;
+    }
+
+    .overflow-x-auto {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 0.75rem;
+    }
+
+    table {
+        display: block !important;
+        width: 100% !important;
+        min-width: 760px;
+        font-size: 0.85rem !important;
+        border-collapse: collapse;
+        overflow-x: auto;
+    }
+
+    td,
+    th {
+        padding: 0.55rem !important;
+        white-space: nowrap;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    button,
+    select,
+    textarea {
+        width: 100% !important;
+        min-width: 0 !important;
+        font-size: 16px !important;
+    }
+
+    .rounded-3xl,
+    .rounded-2xl,
+    .rounded-xl {
+        border-radius: 1rem !important;
+    }
+
+    .text-sm,
+    .text-xs,
+    .text-base {
+        font-size: 0.95rem !important;
+    }
+
+    .text-2xl,
+    .text-3xl,
+    .text-4xl {
+        font-size: clamp(1.35rem, 4.8vw, 2rem) !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Evita que el contenido se vea pegado */
+    .space-x-3,
+    .space-x-4 {
+        gap: 0.5rem !important;
+    }
+
+    .text-right {
+        text-align: left !important;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        min-height: 44px;
+        word-break: break-word;
+        white-space: normal;
+    }
+
+    .space-x-3,
+    .space-x-4 {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.5rem !important;
+    }
+
+    h1, h2, h3, h4, p, span, label {
+        overflow-wrap: anywhere;
+    }
+
+    #docente-section,
+    #estudiante-section,
+    #login-section {
+        padding: 0 !important;
+    }
+}
+
+@media screen and (max-width: 480px) and (min-height: 900px) {
+    body {
+        padding: 0.6rem 0.6rem 1.1rem;
+    }
+
+    header,
+    main,
+    section,
+    .bg-white,
+    .glass-panel {
+        padding: 0.95rem !important;
+    }
+
+    .gap-4,
+    .gap-6,
+    .gap-8 {
+        gap: 1rem !important;
+    }
+
+    .space-y-6 > * + *,
+    .space-y-4 > * + * {
+        margin-top: 1rem !important;
+    }
+}

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SigeCal - Sistema de Gestión de Calificaciones</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tu archivo CSS externo -->
+    <link rel="stylesheet" href="./CSS/Style.css">
+    <link rel="stylesheet" href="./CSS/Style.mobile.css">
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased pb-12">
+
+    <!-- HEADER / BARRA DE NAVEGACIÓN -->
+    <header class="w-full py-4 px-6 mb-6 glass-panel sticky top-0 z-40 shadow-sm flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="p-2.5 gradient-brand text-white rounded-xl shadow-md shadow-blue-500/20">
+                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight text-blue-900 flex items-center gap-2">
+                    SigeCal <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">v1.0</span>
+                </h1>
+                <p class="text-xs text-slate-500">Gestión Académica Integral</p>
+            </div>
+        </div>
+        
+        <!-- Estado de Sesión -->
+        <div id="session-info" class="hidden flex items-center space-x-4">
+            <div class="text-right">
+                <p id="user-display-name" class="font-semibold text-sm text-slate-700"></p>
+                <p id="user-display-role" class="text-xs font-medium text-slate-500 uppercase tracking-wider"></p>
+            </div>
+            <button onclick="logout()" class="p-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-xl transition duration-200" title="Cerrar Sesión">
+                <i data-lucide="log-out" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 max-w-7xl">
+        <div id="orientacion-alerta" class="hidden items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 shadow-sm mb-4">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+            <span>Para una mejor experiencia, utiliza la página en modo horizontal en tu celular.</span>
+        </div>
+        
+        <!-- PANTALLA DE INICIO DE SESIÓN -->
+        <section id="login-section" class="max-w-md mx-auto my-12 transition-all duration-300">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                <div class="gradient-brand p-8 text-white text-center relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
+                    <div class="absolute -left-10 -bottom-10 w-36 h-36 bg-blue-400/20 rounded-full blur-2xl"></div>
+                    
+                    <i data-lucide="lock" class="w-12 h-12 mx-auto mb-4 p-2 bg-white/20 rounded-full"></i>
+                    <h2 class="text-2xl font-bold">Portal de Calificaciones</h2>
+                    <p class="text-blue-100 text-sm mt-1">Por favor, ingrese su código de acceso</p>
+                </div>
+                
+                <div class="p-8 space-y-6">
+                    <div>
+                        <label for="access-code" class="block text-sm font-semibold text-slate-700 mb-2">Código de Identificación</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                                <i data-lucide="key-round" class="w-5 h-5"></i>
+                            </span>
+                            <input type="text" id="access-code" placeholder="Ej: DOC123 o EST456" 
+                                class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition outline-none text-center font-mono tracking-wider text-lg uppercase">
+                        </div>
+                    </div>
+
+                    <button onclick="handleLogin()" class="w-full py-3.5 gradient-brand text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-blue-500/20 active:scale-95 transition-all duration-200 flex justify-center items-center gap-2">
+                        <span>Ingresar al Sistema</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Ayuda de Credenciales de Prueba -->
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Credenciales Demo de Prueba:</p>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <button onclick="quickFill('DOC123')" class="p-2 bg-blue-50 text-blue-700 rounded-lg font-medium border border-blue-100 hover:bg-blue-100 text-left">
+                                <span class="font-bold">Docente:</span> DOC123
+                            </button>
+                            <button onclick="quickFill('EST456')" class="p-2 bg-emerald-50 text-emerald-700 rounded-lg font-medium border border-emerald-100 hover:bg-emerald-100 text-left">
+                                <span class="font-bold">Estudiante:</span> EST456
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL DEL DOCENTE (ADMINISTRADOR) -->
+        <section id="docente-section" class="hidden space-y-6 transition-all duration-300">
+            <!-- Tarjetas de Estadísticas Rápidas -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-blue-100 text-blue-600 rounded-xl">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Estudiantes</p>
+                        <h3 id="stat-total-students" class="text-2xl font-bold text-slate-800">0</h3>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-emerald-100 text-emerald-600 rounded-xl">
+                        <i data-lucide="line-chart" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Promedio General</p>
+                        <h3 id="stat-general-average" class="text-2xl font-bold text-slate-800">0.0</h3>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-indigo-100 text-indigo-600 rounded-xl">
+                        <i data-lucide="calendar-check-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Asistencia Promedio</p>
+                        <h3 id="stat-average-attendance" class="text-2xl font-bold text-slate-800">0%</h3>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-rose-100 text-rose-600 rounded-xl">
+                        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Reprobados</p>
+                        <h3 id="stat-failed-count" class="text-2xl font-bold text-slate-800">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenedor Principal en Dos Columnas -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Columna Izquierda: Formulario de Registro -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <i data-lucide="user-plus" class="text-blue-600 w-5 h-5"></i>
+                            Registrar Estudiante
+                        </h3>
+                        <form id="student-form" onsubmit="addStudent(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nombre Completo</label>
+                                <input type="text" id="reg-name" required class="w-full p-2.5 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Juan Pérez">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Código de Estudiante (Matrícula)</label>
+                                <input type="text" id="reg-code" required class="w-full p-2.5 border border-slate-200 rounded-lg text-sm font-mono focus:ring-2 focus:ring-blue-500 outline-none" placeholder="EST000">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Asistencia (%)</label>
+                                <input type="number" id="reg-attendance" min="0" max="100" required class="w-full p-2.5 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="90">
+                            </div>
+                            
+                            <hr class="border-slate-100 my-2">
+                            <p class="text-xs font-semibold text-blue-600">Asignar Calificaciones Iniciales (0 a 10)</p>
+                            
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label class="block text-[10px] font-semibold text-slate-500 uppercase mb-0.5">Matemáticas</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="reg-note-math" required class="w-full p-2 border border-slate-200 rounded-lg text-sm text-center outline-none" value="0">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-semibold text-slate-500 uppercase mb-0.5">Ciencias</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="reg-note-sci" required class="w-full p-2 border border-slate-200 rounded-lg text-sm text-center outline-none" value="0">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-semibold text-slate-500 uppercase mb-0.5">Historia</label>
+                                    <input type="number" step="0.1" min="0" max="10" id="reg-note-hist" required class="w-full p-2 border border-slate-200 rounded-lg text-sm text-center outline-none" value="0">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                Guardar Estudiante
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Gestión de Catálogo de Materias -->
+                    <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <i data-lucide="book-open" class="text-indigo-600 w-5 h-5"></i>
+                            Catálogo de Materias
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-4">Materias activas que componen el año lectivo actual.</p>
+                        <div class="space-y-2" id="subjects-list">
+                            <!-- Inyectado por JS -->
+                        </div>
+
+                        <form id="subject-form" onsubmit="addSubject(event)" class="mt-6 space-y-4">
+                            <div class="grid grid-cols-1 gap-4">
+                                <div>
+                                    <label for="subject-name" class="block text-sm font-semibold text-slate-700 mb-2">Nombre de la materia</label>
+                                    <input id="subject-name" type="text" placeholder="Ej: Física" required class="w-full p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                                </div>
+                                <div>
+                                    <label for="subject-hours" class="block text-sm font-semibold text-slate-700 mb-2">Horas</label>
+                                    <input id="subject-hours" type="text" placeholder="Ej: 28 hrs" required class="w-full p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold transition">Agregar Materia</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Listas, Edición Directa y Reportes -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+                        
+                        <!-- Filtros e Interfaz Superior -->
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Listado de Calificaciones</h3>
+                                <p class="text-xs text-slate-500">Escribe en las casillas para actualizar las notas inmediatamente.</p>
+                            </div>
+                            
+                            <!-- Filtros rápidos -->
+                            <div class="flex gap-2">
+                                <button onclick="filterStudents('all')" id="btn-filter-all" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition">
+                                    Todos
+                                </button>
+                                <button onclick="filterStudents('approved')" id="btn-filter-approved" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-lg transition">
+                                    Aprobados (>=6.0)
+                                </button>
+                                <button onclick="filterStudents('failed')" id="btn-filter-failed" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-lg transition">
+                                    Reprobados (<6.0)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tabla Interactiva -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-100 text-slate-500 text-xs font-semibold uppercase">
+                                        <th class="py-3 px-4">Estudiante</th>
+                                        <th class="py-3 px-2 text-center">Matemáticas</th>
+                                        <th class="py-3 px-2 text-center">Ciencias</th>
+                                        <th class="py-3 px-2 text-center">Historia</th>
+                                        <th class="py-3 px-2 text-center">Asistencia</th>
+                                        <th class="py-3 px-4 text-center">Promedio</th>
+                                        <th class="py-3 px-4 text-center">Estado</th>
+                                        <th class="py-3 px-4 text-right">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-table-body" class="text-sm divide-y divide-slate-100">
+                                    <!-- Carga dinámica -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PANEL DEL ESTUDIANTE (CONSULTA / SOLO LECTURA) -->
+        <section id="estudiante-section" class="hidden max-w-4xl mx-auto space-y-6 transition-all duration-300">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+                
+                <!-- Encabezado del Boletín -->
+                <div class="gradient-brand p-8 text-white flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                    <div>
+                        <span class="px-3 py-1 bg-white/20 text-white rounded-full text-xs font-semibold uppercase tracking-wider">Boletín Oficial de Notas</span>
+                        <h2 id="student-name-banner" class="text-3xl font-extrabold mt-2">Nombre de Estudiante</h2>
+                        <div class="flex flex-wrap items-center gap-4 mt-3 text-sm text-blue-100">
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="id-card" class="w-4 h-4"></i> Código: <strong id="student-code-banner"></strong>
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-4 h-4"></i> Año: <strong>2026</strong>
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="award" class="w-4 h-4"></i> Condición: <strong id="student-status-badge"></strong>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Widget de Promedio -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-center min-w-[120px]">
+                        <p class="text-xs text-blue-200 uppercase font-bold tracking-wider">Promedio Final</p>
+                        <h3 id="student-avg-badge" class="text-4xl font-extrabold mt-1">0.0</h3>
+                    </div>
+                </div>
+
+                <!-- Contenido del Reporte -->
+                <div class="p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="md:col-span-2 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="book-marked" class="text-blue-600"></i>
+                            Calificaciones y Criterios
+                        </h3>
+                        
+                        <div class="bg-slate-50 rounded-2xl border border-slate-150 overflow-hidden">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-600 text-xs font-bold uppercase border-b border-slate-200">
+                                        <th class="p-4">Materia</th>
+                                        <th class="p-4 text-center">Nota</th>
+                                        <th class="p-4 text-center">Criterio</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="student-grades-list" class="divide-y divide-slate-100">
+                                    <!-- Inyectado dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Asistencia -->
+                    <div class="space-y-6">
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-150">
+                            <h4 class="text-sm font-bold text-slate-700 mb-4 flex items-center gap-1">
+                                <i data-lucide="clock" class="text-emerald-600"></i>
+                                Control de Asistencia
+                            </h4>
+                            <div class="relative flex items-center justify-center py-4">
+                                <svg class="w-32 h-32 transform -rotate-90">
+                                    <circle cx="64" cy="64" r="50" stroke="currentColor" class="text-slate-200" stroke-width="12" fill="transparent"></circle>
+                                    <circle id="attendance-ring" cx="64" cy="64" r="50" stroke="currentColor" class="text-emerald-500" stroke-width="12" fill="transparent" stroke-dasharray="314.16" stroke-dashoffset="0"></circle>
+                                </svg>
+                                <div class="absolute text-center">
+                                    <span id="student-attendance-txt" class="text-2xl font-bold text-slate-800">100%</span>
+                                    <p class="text-[10px] text-slate-400 font-semibold uppercase">Asistencias</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-center text-slate-500 mt-2">Mínimo requerido para aprobar: 80% de asistencia.</p>
+                        </div>
+
+                        <!-- Botón Imprimir -->
+                        <button onclick="window.print()" class="w-full py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+                            <i data-lucide="printer" class="w-4 h-4"></i>
+                            Imprimir Reporte Oficial
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NOTIFICACIONES TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center space-x-3">
+            <div id="toast-icon-bg" class="p-1 rounded-full bg-blue-500 text-white">
+                <i id="toast-icon" data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <p id="toast-message" class="text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Carga de módulos de base de datos y lógica de la aplicación -->
+    <script src="./JS/Database.js"></script>
+    <script src="./JS/App.js"></script>
+</body>
+</html>
